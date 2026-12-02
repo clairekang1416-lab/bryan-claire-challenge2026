@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🕯️ Bryan &amp; Claire 연말 운동 내기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --surface: #FFFDF8;
+      --surface-soft: #EFE8DA;
+      --border: #E2D9C8;
+      --text: #1F2421;
+      --muted: #6E6A61;
+      --forest: #1F4032;
+      --forest-soft: #E5EFEA;
+      --berry: #8E2D3B;
+      --berry-soft: #F7E8EA;
+      --gold: #B68A47;
+      --gold-soft: #F7EFE0;
+      --claire: #8E2D3B;
+      --claire-soft: #F7E8EA;
+      --bryan: #1F4032;
+      --bryan-soft: #E5EFEA;
+      --radius: 18px;
+      --shadow: 0 2px 14px rgba(31, 36, 33, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161816;
+        --surface: #202320;
+        --surface-soft: #2A2E2A;
+        --border: #353A35;
+        --text: #F2EDE4;
+        --muted: #A39E93;
+        --forest: #7EB89C;
+        --forest-soft: #1E3027;
+        --berry: #E07A88;
+        --berry-soft: #352024;
+        --gold: #D9B06B;
+        --gold-soft: #332B1D;
+        --claire: #E07A88;
+        --claire-soft: #352024;
+        --bryan: #7EB89C;
+        --bryan-soft: #1E3027;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 6px 2px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Hahmlet, Pretendard, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .dday-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+      .full-span {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .rules-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .rules-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      color: var(--text);
+    }
+
+    @media (min-width: 700px) {
+      .rules-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+      }
+    }
+
+    .duel-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+
+    .players-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .player-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--bg);
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .player-box.leading {
+      border-color: var(--gold);
+    }
+
+    .player-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.claire { background: var(--claire); }
+    .dot.bryan { background: var(--bryan); }
+
+    .pct-big {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .pct-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .bar-fill.claire { background: var(--claire); }
+    .bar-fill.bryan { background: var(--bryan); }
+
+    .pace-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bet-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bet-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .bet-input {
+      flex: 1;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .bet-input:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg button.active.claire {
+      background: var(--claire);
+      color: #fff;
+    }
+
+    .seg button.active.bryan {
+      background: var(--bryan);
+      color: #fff;
+    }
+
+    .date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .date-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .check-item.checked.claire {
+      background: var(--claire-soft);
+      border-color: var(--claire);
+    }
+
+    .check-item.checked.bryan {
+      background: var(--bryan-soft);
+      border-color: var(--bryan);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--surface);
+      color: #fff;
+    }
+
+    .check-item.checked.claire .check-box {
+      background: var(--claire);
+      border-color: var(--claire);
+    }
+
+    .check-item.checked.bryan .check-box {
+      background: var(--bryan);
+      border-color: var(--bryan);
+    }
+
+    .check-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .tag-mini {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .week-summary {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .week-pips {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pip {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+    .pip.done.claire { background: var(--claire); }
+    .pip.done.bryan { background: var(--bryan); }
+
+    .stretch-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .yt-link {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 7px 4px 8px;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      position: relative;
+    }
+
+    .cal-day.outside {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .cal-day.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
+    }
+
+    .cal-day.today .cal-num {
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+
+    .cal-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .cal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: transparent;
+    }
+
+    .cal-dot.claire.partial { background: transparent; border-width: 2px; border-color: var(--claire); }
+    .cal-dot.claire.full { background: var(--claire); border-color: var(--claire); }
+    .cal-dot.bryan.partial { background: transparent; border-width: 2px; border-color: var(--bryan); }
+    .cal-dot.bryan.full { background: var(--bryan); border-color: var(--bryan); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .weeks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .week-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .week-row.current {
+      border-color: var(--gold);
+    }
+
+    .week-scores {
+      display: flex;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+    }
+
+    .c-text { color: var(--claire); }
+    .b-text { color: var(--bryan); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ADVENT &amp; YEAR-END · DEC 2 – DEC 31</div>
+        <h1 id="heroTitle">🕯️ Bryan &amp; Claire 연말 운동 내기</h1>
+        <div class="hero-sub" id="heroSub">더 잘 지킨 사람이 1월 첫째·둘째 주 동안 원하는 걸 시킬 수 있어요</div>
+      </div>
+      <div class="hero-right">
+        <span class="sync-pill" id="syncPill">☁️ Syncing...</span>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langKo">🇰🇷 한국어</button>
+          <button type="button" class="lang-btn" id="langEn">🇺🇸 EN</button>
+        </div>
+        <div class="dday-pill" id="ddayPill">...</div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="rules-box full-span">
+        <div class="rules-title" id="rulesTitle">📜 챌린지 룰 (12/2 – 12/31)</div>
+        <div class="rules-grid" id="rulesGrid"></div>
+      </section>
+
+      <section class="card full-span">
+        <div class="card-title">
+          <h2 id="scoreTitle">🏆 실시간 달성률 대결</h2>
+          <span class="badge" id="totalTargetBadge">100회 = 100% (4회 Mercy)</span>
+        </div>
+
+        <div class="duel-banner" id="duelBanner"></div>
+
+        <div class="players-row">
+          <div class="player-box" id="cardClaire">
+            <div class="player-head">
+              <div class="player-name"><span class="dot claire"></span> Claire</div>
+              <span class="badge" id="badgeClaire">0%</span>
+            </div>
+            <div class="pct-big c-text" id="pctClaire">0.0%</div>
+            <div class="pct-sub" id="subClaire">목표 100회 중 0회 완료</div>
+            <div class="bar-track"><div class="bar-fill claire" id="barClaire" style="width:0%"></div></div>
+            <div class="pace-row">
+              <span id="paceClaire">오늘까지 페이스 0%</span>
+              <span id="dietClaire">식단 0일</span>
+            </div>
+          </div>
+
+          <div class="player-box" id="cardBryan">
+            <div class="player-head">
+              <div class="player-name"><span class="dot bryan"></span> Bryan</div>
+              <span class="badge" id="badgeBryan">0%</span>
+            </div>
+            <div class="pct-big b-text" id="pctBryan">0.0%</div>
+            <div class="pct-sub" id="subBryan">목표 100회 중 0회 완료</div>
+            <div class="bar-track"><div class="bar-fill bryan" id="barBryan" style="width:0%"></div></div>
+            <div class="pace-row">
+              <span id="paceBryan">오늘까지 페이스 0%</span>
+              <span id="dietBryan">식단 0일</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bet-box">
+          <span class="bet-label" id="betLabel">✦ 1월 1~2주 승자 소원</span>
+          <input type="text" class="bet-input" id="betClaire" placeholder="Claire가 이기면 시킬 것..." />
+          <input type="text" class="bet-input" id="betBryan" placeholder="Bryan이 이기면 시킬 것..." />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="controls-bar">
+          <div class="seg" role="tablist">
+            <button type="button" id="tabClaire" class="active claire">Claire</button>
+            <button type="button" id="tabBryan">Bryan</button>
+          </div>
+          <div class="date-nav">
+            <button type="button" class="icon-btn" id="prevDay" aria-label="Previous day">‹</button>
+            <div class="date-label" id="selectedDateLabel">12/02 (수)</div>
+            <button type="button" class="icon-btn" id="nextDay" aria-label="Next day">›</button>
+          </div>
+        </div>
+
+        <div class="check-list" id="checkList"></div>
+
+        <div class="week-summary" id="weekSummary"></div>
+
+        <div class="stretch-links" id="stretchLinks">
+          <a class="yt-link" id="amVid0" href="https://www.youtube.com/watch?v=iCndwkvhcmY" target="_blank">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌅 오늘 아침 추천 (10분)" data-en="🌅 Morning Pick (10 min)">🌅 오늘 아침 추천 (10분)</span>
+            <span class="vid-title" data-ko="하이닥 · 아침 10분 전신 풀기" data-en="Hidoc · 10-Min Full Body Wake-Up">하이닥 · 아침 10분 전신 풀기</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="누워서 햄스트링·골반·가슴" data-en="Lying hamstrings, hips &amp; chest">누워서 햄스트링·골반·가슴</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--forest); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+          <a class="yt-link" id="amVid1" href="https://www.youtube.com/watch?v=Z8Iz8GrlBJg" target="_blank" style="display:none;">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌅 오늘 아침 추천 (10분)" data-en="🌅 Morning Pick (10 min)">🌅 오늘 아침 추천 (10분)</span>
+            <span class="vid-title" data-ko="에일린 · 10분 데일리 요가" data-en="Aileen · 10-Min Daily Yoga">에일린 · 10분 데일리 요가</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="앉아서 목·어깨·척추 부드럽게" data-en="Gentle seated neck, shoulders &amp; spine">앉아서 목·어깨·척추 부드럽게</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--forest); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+          <a class="yt-link" id="amVid2" href="https://www.youtube.com/watch?v=cWEuZleGFkE" target="_blank" style="display:none;">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌅 오늘 아침 추천 (10분)" data-en="🌅 Morning Pick (10 min)">🌅 오늘 아침 추천 (10분)</span>
+            <span class="vid-title" data-ko="CM병원 물리치료사 · 10분 재활" data-en="CM Physio · 10-Min Back &amp; Hip Rehab">CM병원 물리치료사 · 10분 재활</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="누워서 허리·이상근·코어 이완" data-en="Supine lower-back &amp; glute release">누워서 허리·이상근·코어 이완</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--forest); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+
+          <a class="yt-link" id="pmVid0" href="https://www.youtube.com/watch?v=H_4mTwkwHdQ" target="_blank">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌙 오늘 저녁 추천 (10분)" data-en="🌙 Bedtime Pick (10 min)">🌙 오늘 저녁 추천 (10분)</span>
+            <span class="vid-title" data-ko="하이닥 · 자기 전 숙면 스트레칭" data-en="Hidoc · 10-Min Bedtime Unwind">하이닥 · 자기 전 숙면 스트레칭</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="목·어깨·고관절 15초씩 천천히" data-en="Slow neck, shoulder &amp; hip release">목·어깨·고관절 15초씩 천천히</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--berry); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+          <a class="yt-link" id="pmVid1" href="https://www.youtube.com/watch?v=1vfMmDuTweQ" target="_blank" style="display:none;">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌙 오늘 저녁 추천 (8분)" data-en="🌙 Bedtime Pick (8 min)">🌙 오늘 저녁 추천 (8분)</span>
+            <span class="vid-title" data-ko="다노티비 · 침대 위 8분 스트레칭" data-en="DanoTV · 8-Min In-Bed Stretch">다노티비 · 침대 위 8분 스트레칭</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="뻣뻣한 초보자도 누워서 바로" data-en="Super beginner-friendly, right in bed">뻣뻣한 초보자도 누워서 바로</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--berry); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+          <a class="yt-link" id="pmVid2" href="https://www.youtube.com/watch?v=_9JZuOO9E_w" target="_blank" style="display:none;">
+            <span class="vid-kicker" style="font-size:11px; color:var(--gold); font-weight:700;" data-ko="🌙 오늘 저녁 추천 (10분)" data-en="🌙 Bedtime Pick (10 min)">🌙 오늘 저녁 추천 (10분)</span>
+            <span class="vid-title" data-ko="Mady · 10분 초보 이브닝" data-en="Mady · 10-Min Beginner Evening">Mady · 10분 초보 이브닝</span>
+            <span class="vid-sub" style="font-size:11px; color:var(--muted); font-weight:400;" data-ko="차분한 음악·말없이 따라 하기" data-en="Calm music, easy follow-along">차분한 음악·말없이 따라 하기</span>
+            <span class="vid-cta" style="margin-top:2px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--berry); color:#fff;" data-ko="▶ 유튜브 바로 열기" data-en="▶ Watch on YouTube">▶ 유튜브 바로 열기</span>
+          </a>
+
+          <button type="button" id="toggleAllVideos" style="grid-column:1/-1; border:0; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; padding:4px 0; text-decoration:underline;">전체 재활·기초 스트레칭 6편 모두 보기 ▾</button>
+        </div>
+
+        <div id="allStretchBox" style="display:none; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--surface-soft); font-size:12px;">
+          <div style="font-weight:700; margin-bottom:6px;" class="all-head-am" data-ko="🌅 아침 기초·재활 루틴 (10분)" data-en="🌅 Morning Rehab &amp; Mobility (10 min)">🌅 아침 기초·재활 루틴 (10분)</div>
+          <div style="margin-bottom:5px;"><a href="https://www.youtube.com/watch?v=iCndwkvhcmY" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>하이닥 · 아침 10분 전신 풀기</strong> — 누워서 햄스트링·골반·가슴 ↗" data-en="• <strong>Hidoc · 10-Min Full Body Wake-Up</strong> — Hamstrings, hips &amp; chest ↗">• <strong>하이닥 · 아침 10분 전신 풀기</strong> — 누워서 햄스트링·골반·가슴 ↗</a></div>
+          <div style="margin-bottom:5px;"><a href="https://www.youtube.com/watch?v=Z8Iz8GrlBJg" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>에일린 · 10분 데일리 요가</strong> — 앉아서 목·어깨·척추 부드럽게 ↗" data-en="• <strong>Aileen · 10-Min Daily Yoga</strong> — Gentle neck, shoulders &amp; spine ↗">• <strong>에일린 · 10분 데일리 요가</strong> — 앉아서 목·어깨·척추 부드럽게 ↗</a></div>
+          <div style="margin-bottom:5px;"><a href="https://www.youtube.com/watch?v=cWEuZleGFkE" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>CM병원 물리치료사 · 10분 재활</strong> — 누워서 허리·이상근·코어 이완 ↗" data-en="• <strong>CM Physio · 10-Min Back &amp; Hip Rehab</strong> — Lower back &amp; glute release ↗">• <strong>CM병원 물리치료사 · 10분 재활</strong> — 누워서 허리·이상근·코어 이완 ↗</a></div>
+          <div style="font-weight:700; margin:10px 0 6px;" class="all-head-pm" data-ko="🌙 저녁·자기 전 루틴 (8~10분)" data-en="🌙 Evening &amp; Bedtime (8–10 min)">🌙 저녁·자기 전 루틴 (8~10분)</div>
+          <div style="margin-bottom:5px;"><a href="https://www.youtube.com/watch?v=H_4mTwkwHdQ" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>하이닥 · 자기 전 숙면 스트레칭</strong> — 목·어깨·고관절 15초씩 천천히 ↗" data-en="• <strong>Hidoc · 10-Min Bedtime Unwind</strong> — Slow neck, shoulder &amp; hip release ↗">• <strong>하이닥 · 자기 전 숙면 스트레칭</strong> — 목·어깨·고관절 15초씩 천천히 ↗</a></div>
+          <div style="margin-bottom:5px;"><a href="https://www.youtube.com/watch?v=1vfMmDuTweQ" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>다노티비 · 침대 위 8분 스트레칭</strong> — 뻣뻣한 초보자도 누워서 바로 ↗" data-en="• <strong>DanoTV · 8-Min In-Bed Stretch</strong> — Ultra beginner-friendly in bed ↗">• <strong>다노티비 · 침대 위 8분 스트레칭</strong> — 뻣뻣한 초보자도 누워서 바로 ↗</a></div>
+          <div><a href="https://www.youtube.com/watch?v=_9JZuOO9E_w" target="_blank" style="color:var(--text); text-decoration:none;" class="all-link" data-ko="• <strong>Mady · 10분 초보 이브닝</strong> — 차분한 음악·말없이 따라 하기 ↗" data-en="• <strong>Mady · 10-Min Beginner Evening</strong> — Calm music, easy follow-along ↗">• <strong>Mady · 10분 초보 이브닝</strong> — 차분한 음악·말없이 따라 하기 ↗</a></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2 id="calTitle">📅 12월 월간 · 주간 완료 현황</h2>
+          <span class="badge" id="calBadge">날짜 탭해서 이동</span>
+        </div>
+
+        <div class="cal-weekdays" id="calWeekdays"></div>
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="legend" id="calLegend"></div>
+
+        <div class="weeks-list" id="weeksList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SYNC_URL = "https://api.restful-api.dev/objects/ff808181a2289a8e01a23543979c4af2";
+      const START_DATE = "2026-12-02";
+      const END_DATE = "2026-12-31";
+      const TOTAL_POSSIBLE = 100;
+
+      const WEEKS = [
+        { id: "w1", ko: "1주차 (12/2~6)", en: "Week 1 (12/2–6)", start: "2026-12-02", end: "2026-12-06", strengthTarget: 3 },
+        { id: "w2", ko: "2주차 (12/7~13)", en: "Week 2 (12/7–13)", start: "2026-12-07", end: "2026-12-13", strengthTarget: 3 },
+        { id: "w3", ko: "3주차 (12/14~20)", en: "Week 3 (12/14–20)", start: "2026-12-14", end: "2026-12-20", strengthTarget: 3 },
+        { id: "w4", ko: "4주차 (12/21~27)", en: "Week 4 (12/21–27)", start: "2026-12-21", end: "2026-12-27", strengthTarget: 3 },
+        { id: "w5", ko: "5주차 (12/28~31)", en: "Week 5 (12/28–31)", start: "2026-12-28", end: "2026-12-31", strengthTarget: 2 }
+      ];
+
+      const ITEMS = [
+        { key: "cardio", emoji: "🏃", ko: "유산소 30분 이상", en: "30+ Min Cardio", tagKo: "매일", tagEn: "Daily", counted: true },
+        { key: "am_stretch", emoji: "🌅", ko: "기상 직후(낮) 스트레칭 10분+", en: "10+ Min Morning Stretch", tagKo: "매일", tagEn: "Daily", counted: true },
+        { key: "pm_stretch", emoji: "🌙", ko: "자기 전(저녁) 스트레칭 10분+", en: "10+ Min Bedtime Stretch", tagKo: "매일", tagEn: "Daily", counted: true },
+        { key: "strength", emoji: "💪", ko: "근력 운동 45분 이상", en: "45+ Min Strength Training", tagKo: "주 3회", tagEn: "3x / wk", counted: true },
+        { key: "diet", emoji: "🥗", ko: "식단 관리", en: "Clean Eating / Diet", tagKo: "각자 관리", tagEn: "Own pace", counted: false }
+      ];
+
+      const I18N = {
+        ko: {
+          weekdays: ["일", "월", "화", "수", "목", "금", "토"],
+          calHeaders: ["월", "화", "수", "목", "금", "토", "일"],
+          heroTitle: "🕯️ Bryan & Claire 연말 운동 내기",
+          heroSub: "더 잘 지킨 사람이 1월 첫째·둘째 주 동안 원하는 걸 시킬 수 있어요",
+          rulesTitle: "📜 챌린지 룰 (12/2 – 12/31)",
+          rules: [
+            "• <strong>매일</strong>: 유산소 30분+ · 기상/취침 전 기초 스트레칭 각 10분+",
+            "• <strong>주간</strong>: 근력 운동 45분+ <strong>주 3회</strong> (식단은 각자 알아서 관리)",
+            "• <strong>점수</strong>: 모든 액티비티 각각 1회 (총 104회 중 <strong>4회 Mercy</strong> · <strong>100회 = 100%</strong>)",
+            "• <strong>승자 특권</strong>: <strong>1월 1~2주</strong> 동안 진 사람에게 원하는 걸 꾸준히 시키기!"
+          ],
+          scoreTitle: "🏆 실시간 달성률 대결",
+          totalBadge: "100회 = 100% (4회 Mercy)",
+          betLabel: "✦ 1월 1~2주 승자 소원",
+          betClairePh: "Claire가 이기면 시킬 것...",
+          betBryanPh: "Bryan이 이기면 시킬 것...",
+          toggleAll: "전체 재활·기초 스트레칭 6편 모두 보기 ▾",
+          calTitle: "📅 12월 월간 · 주간 완료 현황",
+          calBadge: "날짜 탭해서 이동",
+          legendClaire: "Claire 일일 완료",
+          legendBryan: "Bryan 일일 완료",
+          legendPartial: "일부 진행",
+          synced: "☁️ 동기화됨",
+          syncing: "☁️ 저장 중..."
+        },
+        en: {
+          weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          calHeaders: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          heroTitle: "🕯️ Bryan & Claire Year-End Challenge",
+          heroSub: "Higher completion wins a 2-week favor in early January!",
+          rulesTitle: "📜 Challenge Rules (Dec 2 – Dec 31)",
+          rules: [
+            "• <strong>Daily</strong>: 30+ min cardio · 10+ min morning &amp; bedtime stretch",
+            "• <strong>Weekly</strong>: 45+ min strength <strong>3x/week</strong> (manage diet on your own)",
+            "• <strong>Scoring</strong>: 1 pt per activity (<strong>4 mercy passes</strong> out of 104 · <strong>100 = 100%</strong>)",
+            "• <strong>Prize</strong>: Winner assigns a daily task for the <strong>first 2 weeks of Jan</strong>!"
+          ],
+          scoreTitle: "🏆 Live Completion Scoreboard",
+          totalBadge: "100 = 100% (4 Mercy)",
+          betLabel: "✦ Jan 1–2 Winner's Wish",
+          betClairePh: "If Claire wins, Bryan has to...",
+          betBryanPh: "If Bryan wins, Claire has to...",
+          toggleAll: "View all 6 beginner rehab stretches ▾",
+          calTitle: "📅 December & Weekly Progress",
+          calBadge: "Tap a date",
+          legendClaire: "Claire full day",
+          legendBryan: "Bryan full day",
+          legendPartial: "In progress",
+          synced: "☁️ Synced",
+          syncing: "☁️ Saving..."
+        }
+      };
+
+      function getTodayStr() {
+        const now = new Date();
+        const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+        const y = kst.getFullYear();
+        const m = String(kst.getMonth() + 1).padStart(2, "0");
+        const d = String(kst.getDate()).padStart(2, "0");
+        const s = `${y}-${m}-${d}`;
+        if (s < START_DATE) return START_DATE;
+        if (s > END_DATE) return END_DATE;
+        return s;
+      }
+
+      function allDates() {
+        const res = [];
+        for (let day = 2; day <= 31; day++) {
+          res.push(`2026-12-${String(day).padStart(2, "0")}`);
+        }
+        return res;
+      }
+
+      const DATES = allDates();
+      let lang = localStorage.getItem("bc_lang") || "ko";
+      let activePerson = localStorage.getItem("bc_person") || "claire";
+      let selectedDate = sessionStorage.getItem("bc_date") || getTodayStr();
+      if (!DATES.includes(selectedDate)) selectedDate = getTodayStr();
+
+      let sharedState = { checks: {}, bets: { claire: "", bryan: "" } };
+      try {
+        const cached = localStorage.getItem("bc_shared_cache");
+        if (cached) sharedState = JSON.parse(cached);
+      } catch (_) {}
+
+      function setSyncStatus(text) {
+        document.getElementById("syncPill").textContent = text;
+      }
+
+      async function fetchRemote() {
+        try {
+          const res = await fetch(SYNC_URL + "?t=" + Date.now());
+          if (!res.ok) return;
+          const json = await res.json();
+          if (json && json.data) {
+            sharedState = {
+              checks: json.data.checks || {},
+              bets: json.data.bets || { claire: "", bryan: "" }
+            };
+            localStorage.setItem("bc_shared_cache", JSON.stringify(sharedState));
+            const betC = document.getElementById("betClaire");
+            const betB = document.getElementById("betBryan");
+            if (document.activeElement !== betC) betC.value = sharedState.bets.claire || "";
+            if (document.activeElement !== betB) betB.value = sharedState.bets.bryan || "";
+            renderAll();
+            setSyncStatus(I18N[lang].synced);
+          }
+        } catch (_) {}
+      }
+
+      async function mutateRemote(mutator) {
+        setSyncStatus(I18N[lang].syncing);
+        try {
+          const res = await fetch(SYNC_URL + "?t=" + Date.now());
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.data) {
+              sharedState = {
+                checks: json.data.checks || {},
+                bets: json.data.bets || { claire: "", bryan: "" }
+              };
+            }
+          }
+        } catch (_) {}
+        mutator(sharedState);
+        localStorage.setItem("bc_shared_cache", JSON.stringify(sharedState));
+        renderAll();
+        try {
+          await fetch(SYNC_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: "bryan-claire-challenge", data: sharedState })
+          });
+          setSyncStatus(I18N[lang].synced);
+        } catch (_) {}
+      }
+
+      function storeKey(person, date, itemKey) {
+        return `${person}_${date}_${itemKey}`;
+      }
+
+      function isChecked(person, date, itemKey) {
+        return sharedState.checks[storeKey(person, date, itemKey)] === true;
+      }
+
+      function toggleCheck(person, date, itemKey) {
+        const k = storeKey(person, date, itemKey);
+        const nextVal = !isChecked(person, date, itemKey);
+        // optimistic update
+        if (nextVal) sharedState.checks[k] = true;
+        else delete sharedState.checks[k];
+        renderAll();
+        mutateRemote((s) => {
+          if (nextVal) s.checks[k] = true;
+          else delete s.checks[k];
+        });
+      }
+
+      function getWeekForDate(date) {
+        return WEEKS.find(w => date >= w.start && date <= w.end) || WEEKS[0];
+      }
+
+      function countWeekStrength(person, week) {
+        let count = 0;
+        for (const d of DATES) {
+          if (d >= week.start && d <= week.end && isChecked(person, d, "strength")) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function calcStats(person) {
+        const today = getTodayStr();
+        let totalDone = 0;
+        let paceDone = 0;
+        let pacePossible = 0;
+        let dietDays = 0;
+
+        for (const d of DATES) {
+          const dayDaily =
+            (isChecked(person, d, "cardio") ? 1 : 0) +
+            (isChecked(person, d, "am_stretch") ? 1 : 0) +
+            (isChecked(person, d, "pm_stretch") ? 1 : 0);
+          totalDone += dayDaily;
+          if (d <= today) {
+            paceDone += dayDaily;
+            pacePossible += 3;
+          }
+          if (isChecked(person, d, "diet")) dietDays++;
+        }
+
+        for (const w of WEEKS) {
+          const cnt = countWeekStrength(person, w);
+          const capped = Math.min(cnt, w.strengthTarget);
+          totalDone += capped;
+          if (w.start <= today) {
+            if (w.end <= today) {
+              paceDone += capped;
+              pacePossible += w.strengthTarget;
+            } else {
+              const daysInWeek = DATES.filter(d => d >= w.start && d <= w.end).length;
+              const elapsedDays = DATES.filter(d => d >= w.start && d <= today).length;
+              const expectedSoFar = Math.min(w.strengthTarget, Math.ceil((w.strengthTarget * elapsedDays) / daysInWeek));
+              paceDone += Math.min(cnt, w.strengthTarget);
+              pacePossible += Math.max(expectedSoFar, Math.min(cnt, w.strengthTarget));
+            }
+          }
+        }
+
+        const totalPct = Math.min(100, (totalDone / TOTAL_POSSIBLE) * 100);
+        const pacePct = pacePossible > 0 ? (paceDone / pacePossible) * 100 : 0;
+        return { totalDone, totalPct, pacePct, dietDays };
+      }
+
+      function formatDateLabel(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return `${m}/${String(d).padStart(2, "0")} (${I18N[lang].weekdays[dt.getDay()]})`;
+      }
+
+      function applyStaticTranslations() {
+        const t = I18N[lang];
+        document.getElementById("langKo").classList.toggle("active", lang === "ko");
+        document.getElementById("langEn").classList.toggle("active", lang === "en");
+
+        document.getElementById("heroTitle").textContent = t.heroTitle;
+        document.getElementById("heroSub").textContent = t.heroSub;
+        document.getElementById("rulesTitle").textContent = t.rulesTitle;
+        document.getElementById("rulesGrid").innerHTML = t.rules.map(r => `<div>${r}</div>`).join("");
+        document.getElementById("scoreTitle").textContent = t.scoreTitle;
+        document.getElementById("totalTargetBadge").textContent = t.totalBadge;
+        document.getElementById("betLabel").textContent = t.betLabel;
+        document.getElementById("betClaire").placeholder = t.betClairePh;
+        document.getElementById("betBryan").placeholder = t.betBryanPh;
+        document.getElementById("toggleAllVideos").textContent = t.toggleAll;
+        document.getElementById("calTitle").textContent = t.calTitle;
+        document.getElementById("calBadge").textContent = t.calBadge;
+
+        document.getElementById("calWeekdays").innerHTML = t.calHeaders.map(h => `<div>${h}</div>`).join("");
+        document.getElementById("calLegend").innerHTML = `
+          <span><i class="cal-dot claire full"></i> ${t.legendClaire}</span>
+          <span><i class="cal-dot bryan full"></i> ${t.legendBryan}</span>
+          <span><i class="cal-dot claire partial"></i><i class="cal-dot bryan partial"></i> ${t.legendPartial}</span>
+        `;
+
+        document.querySelectorAll("[data-ko][data-en]").forEach(el => {
+          const val = lang === "ko" ? el.getAttribute("data-ko") : el.getAttribute("data-en");
+          if (el.classList.contains("all-link")) el.innerHTML = val;
+          else el.textContent = val;
+        });
+      }
+
+      function renderHeader() {
+        const today = getTodayStr();
+        const dayNum = Number(today.split("-")[2]);
+        const remain = 31 - dayNum;
+        if (lang === "ko") {
+          document.getElementById("ddayPill").textContent =
+            remain === 0 ? "🏁 오늘 마감 (12/31)" : `🔥 D-${remain} · 12월 ${dayNum}일차`;
+        } else {
+          document.getElementById("ddayPill").textContent =
+            remain === 0 ? "🏁 Final Day (Dec 31)" : `🔥 D-${remain} · Dec ${dayNum}`;
+        }
+      }
+
+      function renderScoreboard() {
+        const c = calcStats("claire");
+        const b = calcStats("bryan");
+
+        document.getElementById("pctClaire").textContent = `${c.totalPct.toFixed(1)}%`;
+        document.getElementById("badgeClaire").textContent = `${c.totalPct.toFixed(1)}%`;
+        document.getElementById("barClaire").style.width = `${Math.min(100, c.totalPct)}%`;
+
+        document.getElementById("pctBryan").textContent = `${b.totalPct.toFixed(1)}%`;
+        document.getElementById("badgeBryan").textContent = `${b.totalPct.toFixed(1)}%`;
+        document.getElementById("barBryan").style.width = `${Math.min(100, b.totalPct)}%`;
+
+        if (lang === "ko") {
+          document.getElementById("subClaire").textContent = `목표 ${TOTAL_POSSIBLE}회 중 ${c.totalDone}회 완료`;
+          document.getElementById("paceClaire").textContent = `오늘까지 페이스 ${c.pacePct.toFixed(0)}%`;
+          document.getElementById("dietClaire").textContent = `식단 ${c.dietDays}일`;
+          document.getElementById("subBryan").textContent = `목표 ${TOTAL_POSSIBLE}회 중 ${b.totalDone}회 완료`;
+          document.getElementById("paceBryan").textContent = `오늘까지 페이스 ${b.pacePct.toFixed(0)}%`;
+          document.getElementById("dietBryan").textContent = `식단 ${b.dietDays}일`;
+        } else {
+          document.getElementById("subClaire").textContent = `${c.totalDone} / ${TOTAL_POSSIBLE} completed`;
+          document.getElementById("paceClaire").textContent = `Pace so far: ${c.pacePct.toFixed(0)}%`;
+          document.getElementById("dietClaire").textContent = `Diet ${c.dietDays}d`;
+          document.getElementById("subBryan").textContent = `${b.totalDone} / ${TOTAL_POSSIBLE} completed`;
+          document.getElementById("paceBryan").textContent = `Pace so far: ${b.pacePct.toFixed(0)}%`;
+          document.getElementById("dietBryan").textContent = `Diet ${b.dietDays}d`;
+        }
+
+        document.getElementById("cardClaire").classList.toggle("leading", c.totalDone > b.totalDone);
+        document.getElementById("cardBryan").classList.toggle("leading", b.totalDone > c.totalDone);
+
+        const banner = document.getElementById("duelBanner");
+        const diff = Math.abs(c.totalPct - b.totalPct).toFixed(1);
+        if (lang === "ko") {
+          if (c.totalDone === 0 && b.totalDone === 0) {
+            banner.innerHTML = `<span>✨ 오늘(12/2)부터 연말까지 챌린지 시작! 아래에서 체크해 보세요.</span>`;
+          } else if (c.totalDone === b.totalDone) {
+            banner.innerHTML = `<span>🤝 현재 <strong>${c.totalPct.toFixed(1)}%</strong> 동점! 막상막하 접전 중이에요.</span>`;
+          } else if (c.totalDone > b.totalDone) {
+            banner.innerHTML = `<span>👑 현재 <strong>Claire</strong>가 <strong>+${diff}%p</strong> 앞서고 있어요!</span>`;
+          } else {
+            banner.innerHTML = `<span>👑 현재 <strong>Bryan</strong>이 <strong>+${diff}%p</strong> 앞서고 있어요!</span>`;
+          }
+        } else {
+          if (c.totalDone === 0 && b.totalDone === 0) {
+            banner.innerHTML = `<span>✨ Challenge starts today (Dec 2)! Tap below to log your first check.</span>`;
+          } else if (c.totalDone === b.totalDone) {
+            banner.innerHTML = `<span>🤝 Tied at <strong>${c.totalPct.toFixed(1)}%</strong>! Neck and neck!</span>`;
+          } else if (c.totalDone > b.totalDone) {
+            banner.innerHTML = `<span>👑 <strong>Claire</strong> is leading by <strong>+${diff}%p</strong>!</span>`;
+          } else {
+            banner.innerHTML = `<span>👑 <strong>Bryan</strong> is leading by <strong>+${diff}%p</strong>!</span>`;
+          }
+        }
+      }
+
+      function renderChecklist() {
+        const tabC = document.getElementById("tabClaire");
+        const tabB = document.getElementById("tabBryan");
+        tabC.className = activePerson === "claire" ? "active claire" : "";
+        tabB.className = activePerson === "bryan" ? "active bryan" : "";
+
+        document.getElementById("selectedDateLabel").textContent = formatDateLabel(selectedDate);
+        document.getElementById("prevDay").disabled = selectedDate <= START_DATE;
+        document.getElementById("nextDay").disabled = selectedDate >= END_DATE;
+
+        const listEl = document.getElementById("checkList");
+        listEl.innerHTML = "";
+
+        for (const item of ITEMS) {
+          const checked = isChecked(activePerson, selectedDate, item.key);
+          const title = lang === "ko" ? item.ko : item.en;
+          const tag = lang === "ko" ? item.tagKo : item.tagEn;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `check-item ${activePerson} ${checked ? "checked" : ""}`;
+          btn.innerHTML = `
+            <div class="check-box">${checked ? "✓" : ""}</div>
+            <div class="check-info">
+              <div class="check-title">
+                <span>${item.emoji} ${title}</span>
+                <span class="tag-mini">${tag}</span>
+              </div>
+            </div>
+          `;
+          btn.addEventListener("click", () => toggleCheck(activePerson, selectedDate, item.key));
+          listEl.appendChild(btn);
+        }
+
+        const week = getWeekForDate(selectedDate);
+        const wCount = countWeekStrength(activePerson, week);
+        const wDone = wCount >= week.strengthTarget;
+        const pipsHtml = Array.from({ length: week.strengthTarget }, (_, i) =>
+          `<span class="pip ${i < wCount ? `done ${activePerson}` : ""}"></span>`
+        ).join("");
+
+        const wLabel = lang === "ko" ? week.ko : week.en;
+        const wStatus = lang === "ko"
+          ? `${wCount} / ${week.strengthTarget}회 ${wDone ? "🎉 이번 주 완료!" : `(${week.strengthTarget - wCount}회 남음)`}`
+          : `${wCount} / ${week.strengthTarget} ${wDone ? "🎉 Week done!" : `(${week.strengthTarget - wCount} left)`}`;
+
+        document.getElementById("weekSummary").innerHTML = `
+          <div><strong>${wLabel} ${lang === "ko" ? "근력" : "Strength"}</strong> · ${wStatus}</div>
+          <div class="week-pips">${pipsHtml}</div>
+        `;
+
+        const dayIdx = Math.max(0, DATES.indexOf(selectedDate));
+        const amIdx = dayIdx % 3;
+        const pmIdx = dayIdx % 3;
+        for (let i = 0; i < 3; i++) {
+          const amEl = document.getElementById(`amVid${i}`);
+          const pmEl = document.getElementById(`pmVid${i}`);
+          if (amEl) amEl.style.display = i === amIdx ? "flex" : "none";
+          if (pmEl) pmEl.style.display = i === pmIdx ? "flex" : "none";
+        }
+      }
+
+      function dayDailyState(person, date) {
+        const cnt =
+          (isChecked(person, date, "cardio") ? 1 : 0) +
+          (isChecked(person, date, "am_stretch") ? 1 : 0) +
+          (isChecked(person, date, "pm_stretch") ? 1 : 0);
+        if (cnt === 3) return "full";
+        if (cnt > 0 || isChecked(person, date, "strength")) return "partial";
+        return "";
+      }
+
+      function renderCalendar() {
+        const grid = document.getElementById("calGrid");
+        grid.innerHTML = "";
+        const today = getTodayStr();
+
+        for (let i = 0; i < 1; i++) {
+          const blank = document.createElement("div");
+          blank.className = "cal-day outside";
+          grid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= 31; day++) {
+          const dateStr = `2026-12-${String(day).padStart(2, "0")}`;
+          const isBeforeStart = dateStr < START_DATE;
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cal-day";
+          if (isBeforeStart) cell.classList.add("outside");
+          if (dateStr === selectedDate) cell.classList.add("selected");
+          if (dateStr === today) cell.classList.add("today");
+
+          const cState = isBeforeStart ? "" : dayDailyState("claire", dateStr);
+          const bState = isBeforeStart ? "" : dayDailyState("bryan", dateStr);
+
+          cell.innerHTML = `
+            <span class="cal-num">${day}</span>
+            <span class="cal-dots">
+              <i class="cal-dot claire ${cState}"></i>
+              <i class="cal-dot bryan ${bState}"></i>
+            </span>
+          `;
+
+          if (!isBeforeStart) {
+            cell.addEventListener("click", () => {
+              selectedDate = dateStr;
+              sessionStorage.setItem("bc_date", selectedDate);
+              renderAll();
+            });
+          } else {
+            cell.disabled = true;
+          }
+          grid.appendChild(cell);
+        }
+
+        const weeksList = document.getElementById("weeksList");
+        weeksList.innerHTML = "";
+        const currentWeek = getWeekForDate(today);
+
+        for (const w of WEEKS) {
+          const cStr = countWeekStrength("claire", w);
+          const bStr = countWeekStrength("bryan", w);
+          const cDays = DATES.filter(d => d >= w.start && d <= w.end && dayDailyState("claire", d) === "full").length;
+          const bDays = DATES.filter(d => d >= w.start && d <= w.end && dayDailyState("bryan", d) === "full").length;
+          const wTotalDays = DATES.filter(d => d >= w.start && d <= w.end).length;
+
+          const row = document.createElement("div");
+          row.className = `week-row ${w.id === currentWeek.id ? "current" : ""}`;
+          const label = lang === "ko" ? w.ko : w.en;
+          const dWord = lang === "ko" ? "일일" : "D";
+          const sWord = lang === "ko" ? "근력" : "S";
+
+          row.innerHTML = `
+            <div><strong>${label}</strong></div>
+            <div class="week-scores">
+              <span class="c-text">C ${dWord} ${cDays}/${wTotalDays} · ${sWord} ${cStr}/${w.strengthTarget}</span>
+              <span class="b-text">B ${dWord} ${bDays}/${wTotalDays} · ${sWord} ${bStr}/${w.strengthTarget}</span>
+            </div>
+          `;
+          weeksList.appendChild(row);
+        }
+      }
+
+      let betTimer = null;
+      function bindBets() {
+        const betC = document.getElementById("betClaire");
+        const betB = document.getElementById("betBryan");
+        betC.value = sharedState.bets.claire || "";
+        betB.value = sharedState.bets.bryan || "";
+
+        function scheduleBetSave(who, val) {
+          sharedState.bets[who] = val;
+          clearTimeout(betTimer);
+          betTimer = setTimeout(() => {
+            mutateRemote((s) => { s.bets[who] = val; });
+          }, 500);
+        }
+
+        betC.addEventListener("input", () => scheduleBetSave("claire", betC.value));
+        betB.addEventListener("input", () => scheduleBetSave("bryan", betB.value));
+      }
+
+      function shiftDay(delta) {
+        const idx = DATES.indexOf(selectedDate);
+        const next = idx + delta;
+        if (next >= 0 && next < DATES.length) {
+          selectedDate = DATES[next];
+          sessionStorage.setItem("bc_date", selectedDate);
+          renderAll();
+        }
+      }
+
+      document.getElementById("langKo").addEventListener("click", () => {
+        lang = "ko";
+        localStorage.setItem("bc_lang", "ko");
+        renderAll();
+      });
+      document.getElementById("langEn").addEventListener("click", () => {
+        lang = "en";
+        localStorage.setItem("bc_lang", "en");
+        renderAll();
+      });
+      document.getElementById("tabClaire").addEventListener("click", () => {
+        activePerson = "claire";
+        localStorage.setItem("bc_person", "claire");
+        renderAll();
+      });
+      document.getElementById("tabBryan").addEventListener("click", () => {
+        activePerson = "bryan";
+        localStorage.setItem("bc_person", "bryan");
+        renderAll();
+      });
+      document.getElementById("prevDay").addEventListener("click", () => shiftDay(-1));
+      document.getElementById("nextDay").addEventListener("click", () => shiftDay(1));
+      document.getElementById("toggleAllVideos").addEventListener("click", () => {
+        const allBox = document.getElementById("allStretchBox");
+        allBox.style.display = allBox.style.display === "none" ? "block" : "none";
+      });
+
+      function renderAll() {
+        applyStaticTranslations();
+        renderHeader();
+        renderScoreboard();
+        renderChecklist();
+        renderCalendar();
+      }
+
+      bindBets();
+      renderAll();
+      fetchRemote();
+      setInterval(fetchRemote, 10000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) fetchRemote();
+      });
+    })();
+  </script>
+</body>
+</html>
