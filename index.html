@@ -913,7 +913,8 @@
           legendBryan: "Bryan 일일 완료",
           legendPartial: "일부 진행",
           synced: "☁️ 동기화됨",
-          syncing: "☁️ 저장 중..."
+          syncing: "☁️ 저장 중...",
+          offline: "☁️ 연결 확인 중..."
         },
         en: {
           weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -939,7 +940,8 @@
           legendBryan: "Bryan full day",
           legendPartial: "In progress",
           synced: "☁️ Synced",
-          syncing: "☁️ Saving..."
+          syncing: "☁️ Saving...",
+          offline: "☁️ Reconnecting..."
         }
       };
 
@@ -969,62 +971,203 @@
       let selectedDate = sessionStorage.getItem("bc_date") || getTodayStr();
       if (!DATES.includes(selectedDate)) selectedDate = getTodayStr();
 
-      let sharedState = { checks: {}, bets: { claire: "", bryan: "" } };
-      try {
-        const cached = localStorage.getItem("bc_shared_cache");
-        if (cached) sharedState = JSON.parse(cached);
-      } catch (_) {}
+      /* ------------------------------------------------------------------
+         Sync model
+         - serverState : 마지막으로 서버에서 확인한 스냅샷
+         - pendingChecks / pendingBets : 사용자가 눌렀지만 아직 PUT 성공으로
+           확인되지 않은 변경. 화면은 항상 (서버 스냅샷 + pending)으로 그리므로
+           폴링·GET 응답이 방금 누른 체크를 되돌리는 일이 없다.
+         - 모든 쓰기는 단일 직렬 워커(flushWrites)가 GET → merge → PUT 순서로
+           처리한다. 두 항목을 빠르게 연속 체크해도 각 변경이 큐에 쌓여
+           최신 서버 상태 위에 하나씩 병합되므로 서로를 덮어쓰지 않는다.
+      ------------------------------------------------------------------ */
+      const BET_DEFAULTS = { claire: "", bryan: "" };
+
+      let serverState = { checks: {}, bets: { ...BET_DEFAULTS } };
+      let pendingChecks = new Map();   // storeKey -> true | false
+      let pendingBets = new Map();     // who -> text
+      let changeSeq = 0;
+      let writing = false;
+      let polling = false;
+      let writeTimer = null;
+      let writeFailures = 0;
+
+      function normState(d) {
+        return {
+          checks: { ...((d && d.checks) || {}) },
+          bets: { ...BET_DEFAULTS, ...((d && d.bets) || {}) }
+        };
+      }
+
+      function loadLocal() {
+        try {
+          const cached = localStorage.getItem("bc_shared_cache");
+          if (cached) serverState = normState(JSON.parse(cached));
+        } catch (_) {}
+        try {
+          const p = JSON.parse(localStorage.getItem("bc_pending_v1") || "null");
+          if (p && p.checks) pendingChecks = new Map(Object.entries(p.checks));
+          if (p && p.bets) pendingBets = new Map(Object.entries(p.bets));
+        } catch (_) {}
+      }
+
+      function saveServerCache() {
+        try { localStorage.setItem("bc_shared_cache", JSON.stringify(serverState)); } catch (_) {}
+      }
+
+      function savePending() {
+        try {
+          localStorage.setItem("bc_pending_v1", JSON.stringify({
+            checks: Object.fromEntries(pendingChecks),
+            bets: Object.fromEntries(pendingBets)
+          }));
+        } catch (_) {}
+      }
+
+      function effectiveChecks() {
+        if (pendingChecks.size === 0) return serverState.checks;
+        const merged = { ...serverState.checks };
+        for (const [k, v] of pendingChecks) {
+          if (v) merged[k] = true;
+          else delete merged[k];
+        }
+        return merged;
+      }
+
+      function effectiveBets() {
+        const b = { ...serverState.bets };
+        for (const [who, val] of pendingBets) b[who] = val;
+        return b;
+      }
+
+      function hasPending() {
+        return pendingChecks.size > 0 || pendingBets.size > 0;
+      }
 
       function setSyncStatus(text) {
         document.getElementById("syncPill").textContent = text;
       }
 
-      async function fetchRemote() {
-        try {
-          const res = await fetch(SYNC_URL + "?t=" + Date.now());
-          if (!res.ok) return;
-          const json = await res.json();
-          if (json && json.data) {
-            sharedState = {
-              checks: json.data.checks || {},
-              bets: json.data.bets || { claire: "", bryan: "" }
-            };
-            localStorage.setItem("bc_shared_cache", JSON.stringify(sharedState));
-            const betC = document.getElementById("betClaire");
-            const betB = document.getElementById("betBryan");
-            if (document.activeElement !== betC) betC.value = sharedState.bets.claire || "";
-            if (document.activeElement !== betB) betB.value = sharedState.bets.bryan || "";
-            renderAll();
-            setSyncStatus(I18N[lang].synced);
-          }
-        } catch (_) {}
+      async function getRemote() {
+        const res = await fetch(SYNC_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("GET " + res.status);
+        const json = await res.json();
+        return normState((json && json.data) || {});
       }
 
-      async function mutateRemote(mutator) {
+      async function putRemote(state) {
+        const res = await fetch(SYNC_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "bryan-claire-challenge", data: state })
+        });
+        if (!res.ok) throw new Error("PUT " + res.status);
+        let json = null;
+        try { json = await res.json(); } catch (_) {}
+        return json && json.data ? normState(json.data) : normState(state);
+      }
+
+      function sortedKey(checks) {
+        return Object.keys(checks).sort().map(k => k + "=" + checks[k]).join("|");
+      }
+
+      async function pollRemote() {
+        // 쓰기 진행 중이거나 아직 저장되지 않은 변경이 있으면 건드리지 않는다.
+        if (writing || polling || hasPending()) return;
+        polling = true;
+        try {
+          const remote = await getRemote();
+          const changed =
+            sortedKey(remote.checks) !== sortedKey(serverState.checks) ||
+            remote.bets.claire !== serverState.bets.claire ||
+            remote.bets.bryan !== serverState.bets.bryan;
+          serverState = remote;
+          saveServerCache();
+          if (changed) {
+            syncBetInputs();
+            renderAll();
+          }
+          setSyncStatus(I18N[lang].synced);
+        } catch (_) {
+          setSyncStatus(I18N[lang].offline);
+        } finally {
+          polling = false;
+        }
+      }
+
+      function scheduleFlush(delay) {
+        if (writeTimer) clearTimeout(writeTimer);
+        writeTimer = setTimeout(() => {
+          writeTimer = null;
+          flushWrites();
+        }, delay);
+      }
+
+      async function flushWrites() {
+        if (writing) return;
+        if (!hasPending()) {
+          setSyncStatus(I18N[lang].synced);
+          return;
+        }
+        writing = true;
         setSyncStatus(I18N[lang].syncing);
         try {
-          const res = await fetch(SYNC_URL + "?t=" + Date.now());
-          if (res.ok) {
-            const json = await res.json();
-            if (json && json.data) {
-              sharedState = {
-                checks: json.data.checks || {},
-                bets: json.data.bets || { claire: "", bryan: "" }
-              };
+          let rounds = 0;
+          while (hasPending() && rounds++ < 20) {
+            const checksOps = new Map(pendingChecks);
+            const betsOps = new Map(pendingBets);
+            const seqAtStart = changeSeq;
+
+            let remote;
+            try {
+              remote = await getRemote();      // 최신 서버 상태를 먼저 읽어 merge 기준으로
+            } catch (_) {
+              writeFailures++;
+              break;                            // pending 유지 → 나중에 재시도
             }
+
+            const next = { checks: { ...remote.checks }, bets: { ...remote.bets } };
+            for (const [k, v] of checksOps) {
+              if (v) next.checks[k] = true;
+              else delete next.checks[k];
+            }
+            for (const [who, val] of betsOps) next.bets[who] = val;
+
+            let saved;
+            try {
+              saved = await putRemote(next);
+            } catch (_) {
+              writeFailures++;
+              break;
+            }
+
+            serverState = saved;
+            saveServerCache();
+
+            // 이번 PUT에 실제로 담긴 값만 pending에서 제거한다.
+            // 그 사이 사용자가 같은 항목을 다시 눌렀다면 pending에 남겨 다음 라운드에서 저장.
+            for (const [k, v] of checksOps) {
+              if (pendingChecks.has(k) && pendingChecks.get(k) === v) pendingChecks.delete(k);
+            }
+            for (const [who, val] of betsOps) {
+              if (pendingBets.has(who) && pendingBets.get(who) === val) pendingBets.delete(who);
+            }
+            savePending();
+            writeFailures = 0;
+            renderAll();
+
+            if (!hasPending() || changeSeq === seqAtStart) break;
           }
-        } catch (_) {}
-        mutator(sharedState);
-        localStorage.setItem("bc_shared_cache", JSON.stringify(sharedState));
-        renderAll();
-        try {
-          await fetch(SYNC_URL, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: "bryan-claire-challenge", data: sharedState })
-          });
+        } finally {
+          writing = false;
+        }
+
+        if (hasPending()) {
+          setSyncStatus(I18N[lang].syncing);
+          scheduleFlush(Math.min(10000, 1200 * Math.pow(2, Math.min(writeFailures, 3))));
+        } else {
           setSyncStatus(I18N[lang].synced);
-        } catch (_) {}
+        }
       }
 
       function storeKey(person, date, itemKey) {
@@ -1032,20 +1175,19 @@
       }
 
       function isChecked(person, date, itemKey) {
-        return sharedState.checks[storeKey(person, date, itemKey)] === true;
+        return effectiveChecks()[storeKey(person, date, itemKey)] === true;
       }
 
       function toggleCheck(person, date, itemKey) {
         const k = storeKey(person, date, itemKey);
         const nextVal = !isChecked(person, date, itemKey);
-        // optimistic update
-        if (nextVal) sharedState.checks[k] = true;
-        else delete sharedState.checks[k];
+        // 즉시 화면 반영 + 서버 저장 대기 큐에 기록 (항목 단위 변경만 저장)
+        pendingChecks.set(k, nextVal);
+        changeSeq++;
+        savePending();
         renderAll();
-        mutateRemote((s) => {
-          if (nextVal) s.checks[k] = true;
-          else delete s.checks[k];
-        });
+        // 진행 중인 저장 워커가 있으면 그 루프가 이 변경을 이어서 집어간다.
+        if (!writing) scheduleFlush(0);
       }
 
       function getWeekForDate(date) {
@@ -1358,22 +1500,32 @@
       }
 
       let betTimer = null;
+      function syncBetInputs() {
+        const betC = document.getElementById("betClaire");
+        const betB = document.getElementById("betBryan");
+        const eff = effectiveBets();
+        if (document.activeElement !== betC) betC.value = eff.claire || "";
+        if (document.activeElement !== betB) betB.value = eff.bryan || "";
+      }
+
       function bindBets() {
         const betC = document.getElementById("betClaire");
         const betB = document.getElementById("betBryan");
-        betC.value = sharedState.bets.claire || "";
-        betB.value = sharedState.bets.bryan || "";
+        syncBetInputs();
 
-        function scheduleBetSave(who, val) {
-          sharedState.bets[who] = val;
+        function onBet(who, val) {
+          pendingBets.set(who, val);
+          changeSeq++;
+          savePending();
           clearTimeout(betTimer);
           betTimer = setTimeout(() => {
-            mutateRemote((s) => { s.bets[who] = val; });
-          }, 500);
+            betTimer = null;
+            if (!writing) scheduleFlush(0);
+          }, 600);
         }
 
-        betC.addEventListener("input", () => scheduleBetSave("claire", betC.value));
-        betB.addEventListener("input", () => scheduleBetSave("bryan", betB.value));
+        betC.addEventListener("input", () => onBet("claire", betC.value));
+        betB.addEventListener("input", () => onBet("bryan", betB.value));
       }
 
       function shiftDay(delta) {
@@ -1421,12 +1573,21 @@
         renderCalendar();
       }
 
+      loadLocal();
       bindBets();
       renderAll();
-      fetchRemote();
-      setInterval(fetchRemote, 10000);
+      pollRemote();
+      if (hasPending()) scheduleFlush(600);   // 지난 세션에서 못 올린 체크 복구
+      setInterval(pollRemote, 10000);
+      window.addEventListener("online", () => {
+        pollRemote();
+        if (hasPending()) scheduleFlush(200);
+      });
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) fetchRemote();
+        if (!document.hidden) {
+          pollRemote();
+          if (hasPending()) scheduleFlush(200);
+        }
       });
     })();
   </script>
