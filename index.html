@@ -992,11 +992,65 @@
       let writeTimer = null;
       let writeFailures = 0;
 
+      /* ------------------------------------------------------------------
+         저장 포맷 (v2, 압축)
+         - restful-api.dev는 요청 본문이 약 900바이트를 넘으면 HTTP 500을 돌려준다.
+           체크를 키로 하나씩 쌓는 예전 포맷(claire_2026-12-09_cardio ...)은 24개만 넘어도
+           본문이 커져 저장이 불가능해졌다.
+         - 그래서 서버에는 체크를 비트열→16진수 문자열 한 줄로 접어서 저장한다.
+           순서: 사람(claire, bryan) → 날짜(12/02~12/31 오름차순) → 항목(cardio, am_stretch, pm_stretch, strength, diet)
+           예) "c"는 claire, "b"는 bryan, 각 150비트(30일×5항목) = 16진수 38자, 합계 75자.
+         - 읽을 때 예전 포맷(data.checks)도 그대로 받아들인다.
+      ------------------------------------------------------------------ */
+      const ENC_PEOPLE = ["claire", "bryan"];
+      const ENC_ITEMS = ["cardio", "am_stretch", "pm_stretch", "strength", "diet"];
+
+      function encChecks(checks) {
+        let bits = "";
+        for (const person of ENC_PEOPLE) {
+          for (const d of DATES) {
+            for (const item of ENC_ITEMS) {
+              bits += checks[`${person}_${d}_${item}`] === true ? "1" : "0";
+            }
+          }
+        }
+        while (bits.length % 4 !== 0) bits += "0";
+        let hex = "";
+        for (let i = 0; i < bits.length; i += 4) {
+          hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
+        }
+        return hex;
+      }
+
+      function decChecks(hex) {
+        const out = {};
+        let bits = "";
+        for (const ch of String(hex || "")) {
+          const n = parseInt(ch, 16);
+          if (Number.isNaN(n)) return out;
+          bits += n.toString(2).padStart(4, "0");
+        }
+        let i = 0;
+        for (const person of ENC_PEOPLE) {
+          for (const d of DATES) {
+            for (const item of ENC_ITEMS) {
+              if (bits[i] === "1") out[`${person}_${d}_${item}`] = true;
+              i++;
+            }
+          }
+        }
+        return out;
+      }
+
       function normState(d) {
-        return {
-          checks: { ...((d && d.checks) || {}) },
-          bets: { ...BET_DEFAULTS, ...((d && d.bets) || {}) }
-        };
+        const checks = d && typeof d.s === "string" && d.s.length
+          ? decChecks(d.s)
+          : { ...((d && d.checks) || {}) };
+        const bets = { ...BET_DEFAULTS, ...((d && d.bets) || {}) };
+        for (const who of ["claire", "bryan"]) {
+          if (typeof bets[who] === "string" && bets[who].length > 200) bets[who] = bets[who].slice(0, 200);
+        }
+        return { checks, bets };
       }
 
       function loadLocal() {
@@ -1059,7 +1113,10 @@
         const res = await fetch(SYNC_URL, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: "bryan-claire-challenge", data: state })
+          body: JSON.stringify({
+            name: "bryan-claire-challenge",
+            data: { v: 2, s: encChecks(state.checks), b: { ...state.bets } }
+          })
         });
         if (!res.ok) throw new Error("PUT " + res.status);
         let json = null;
